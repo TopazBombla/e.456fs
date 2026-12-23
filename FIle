@@ -1,0 +1,16 @@
+from yt_dlp import YoutubeDL
+from yt_dlp.utils import DownloadError
+
+url = input("YouTube URL: ").strip()
+
+try:
+    with YoutubeDL({
+        "format": "best[ext=mp4]/best",
+        "outtmpl": "%(title)s.%(ext)s",
+    }) as downloader:
+        downloader.download([url])
+except DownloadError as error:
+    print(f"Download failed: {error}")
+
+url when prompted
+end)
